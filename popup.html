@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gauge to mm Converter</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<h1>Gauge to mm</h1>
+
+<div class="tabs" role="tablist">
+  <button data-tab="awg" class="active" type="button">AWG &rarr; mm</button>
+  <button data-tab="mm" type="button">mm &rarr; AWG</button>
+  <button data-tab="inch" type="button">in &rarr; mm</button>
+  <button data-tab="soil" type="button">Topsoil</button>
+</div>
+
+<section id="tab-awg" class="panel active">
+  <label>Wire gauge (AWG)
+    <input id="awg" type="number" min="0" max="40" step="1" value="12">
+  </label>
+  <p class="hint">Whole numbers only, 0&ndash;40 AWG.</p>
+  <div class="result" id="awg-out"></div>
+</section>
+
+<section id="tab-mm" class="panel">
+  <label>Diameter (mm)
+    <input id="mm" type="number" min="0.01" step="0.001" value="2.053" placeholder="e.g. 2.053">
+  </label>
+  <div class="result" id="mm-out"></div>
+</section>
+
+<section id="tab-inch" class="panel">
+  <label>Inches
+    <input id="inch" type="number" min="0" step="0.001" value="0.5" placeholder="e.g. 0.5">
+  </label>
+  <div class="result" id="inch-out"></div>
+</section>
+
+<section id="tab-soil" class="panel">
+  <label>Length (ft) <input id="soil-l" type="number" min="0" step="0.1" value="10"></label>
+  <label>Width (ft) <input id="soil-w" type="number" min="0" step="0.1" value="4"></label>
+  <label>Depth (in) <input id="soil-d" type="number" min="0" step="0.1" value="6"></label>
+  <div class="result" id="soil-out"></div>
+</section>
+
+<footer>
+  <a href="https://gaugetomillimeters.com/" target="_blank" rel="noopener">Full gauge converter</a>
+  &middot;
+  <a href="https://topsoilcalconline.com/" target="_blank" rel="noopener">Topsoil calculator</a>
+  <p class="privacy">Works offline. No data collected, no account, no tracking.</p>
+</footer>
+<script src="popup.js"></script>
+</body>
+</html>
